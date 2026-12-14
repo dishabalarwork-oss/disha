@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { siteContent } from "@/content/site";
-import { siteAssets } from "@/content/assets";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
@@ -18,6 +17,7 @@ export default function InABit() {
 
   // We can still use GSAP for a simple fade-in if desired, but no more horizontal scroll pin
   useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.fromTo(
       containerRef.current,
       { opacity: 0, y: 20 },

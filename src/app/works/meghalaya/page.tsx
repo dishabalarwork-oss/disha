@@ -9,13 +9,13 @@ export const metadata = {
 
 export default function MeghalayaProjectPage() {
   return (
-    <main>
+    <>
       <ProjectCloseButton />
       <Meghalaya />
       <ProjectNavigation 
         prevProject={{ title: "BOOK", route: "/works/book" }}
         nextProject={{ title: "APP", route: "/works/app" }}
       />
-    </main>
+    </>
   );
 }

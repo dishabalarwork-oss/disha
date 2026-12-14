@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { siteAssets } from "@/content/assets";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -71,8 +72,8 @@ export default function WorksGallery() {
 
       {/* 3 Thumbnails row */}
       <div className="flex flex-col md:flex-row items-center justify-center gap-8 lg:gap-12 max-w-6xl mx-auto">
-        {projects.map((project, i) => (
-          <a
+        {projects.map((project) => (
+          <Link
             key={project.id}
             href={project.route}
             className="work-card group relative flex flex-col items-center w-full md:w-1/3 outline-none"
@@ -116,7 +117,7 @@ export default function WorksGallery() {
                 →
               </span>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </section>

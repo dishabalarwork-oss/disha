@@ -9,13 +9,13 @@ export const metadata = {
 
 export default function AppProjectPage() {
   return (
-    <main>
+    <>
       <ProjectCloseButton />
       <InABit />
       <ProjectNavigation 
         prevProject={{ title: "MEGHALAYA", route: "/works/meghalaya" }}
         nextProject={{ title: "BOOK", route: "/works/book" }}
       />
-    </main>
+    </>
   );
 }

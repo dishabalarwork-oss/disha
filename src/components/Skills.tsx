@@ -70,7 +70,7 @@ export default function Skills() {
           duration: 1.2,
           ease: "power3.out",
         },
-        "<0.1" + (i * 0.05) // Staggered start slightly after heading
+        0.1 + i * 0.05 // Staggered start slightly after heading
       );
     });
   }, { scope: containerRef });
@@ -82,16 +82,16 @@ export default function Skills() {
       ref={containerRef}
       className="relative text-ink min-h-[90vh] md:min-h-screen py-24 px-6 overflow-hidden flex items-center justify-center bg-ivory"
     >
-      <div className="absolute top-12 left-6 lg:left-[7vw]">
+      <div className="absolute top-24 left-6 lg:left-[7vw]">
         <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink/60 block">
           08 — Skills
         </span>
       </div>
 
-      <div className="relative w-full max-w-6xl aspect-[4/5] md:aspect-video flex items-center justify-center">
-        
+      <div className="relative w-full max-w-6xl md:aspect-video flex flex-col md:flex-row items-center justify-center gap-10 md:gap-0">
+
         {/* Central Heading */}
-        <div className="z-10 text-center max-w-2xl px-8 pointer-events-none">
+        <div className="z-10 text-center max-w-2xl px-2 md:px-8 pointer-events-none">
           <h2 
             ref={headingRef}
             className="font-display text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-[0.95] tracking-tight no-reveal"
@@ -100,20 +100,23 @@ export default function Skills() {
           </h2>
         </div>
 
-        {/* Orbiting Pills */}
-        {SKILLS.map((skill, index) => (
-          <div
-            key={skill.name}
-            ref={(el) => { pillsRef.current[index] = el; }}
-            className="absolute -translate-x-1/2 -translate-y-1/2 px-4 py-2 rounded-full border border-ink/10 bg-ink/5 backdrop-blur-sm text-ink whitespace-nowrap font-body text-xs md:text-sm lg:text-base z-20 hover:bg-ink hover:text-ivory transition-colors duration-300 cursor-default"
-            style={{ 
-              top: skill.top, 
-              left: skill.left,
-            }}
-          >
-            {skill.name}
-          </div>
-        ))}
+        {/* Orbiting Pills: a wrapped list on phones, scattered around the heading from md up.
+            (top/left only take effect once the pills are absolutely positioned.) */}
+        <div className="flex flex-wrap justify-center gap-2.5 md:contents">
+          {SKILLS.map((skill, index) => (
+            <div
+              key={skill.name}
+              ref={(el) => { pillsRef.current[index] = el; }}
+              className="md:absolute md:-translate-x-1/2 md:-translate-y-1/2 px-4 py-2 rounded-full border border-ink/10 bg-ink/5 backdrop-blur-sm text-ink whitespace-nowrap font-body text-xs md:text-sm lg:text-base z-20 hover:bg-ink hover:text-ivory transition-colors duration-300 cursor-default"
+              style={{
+                top: skill.top,
+                left: skill.left,
+              }}
+            >
+              {skill.name}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

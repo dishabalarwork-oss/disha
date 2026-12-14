@@ -57,8 +57,10 @@ export default function SkillsSlab() {
     const targetChars = paddedSkills[targetIndex].split("");
     const startChars = tileRefs.current.map((el) => el?.textContent || "-");
 
-    const totalDuration = 450;
-    const staggerPerTile = 25;
+    // Reduced motion: swap the letters at once instead of scrambling them
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const totalDuration = reduced ? 0 : 450;
+    const staggerPerTile = reduced ? 0 : 25;
     const startTime = performance.now();
 
     // Fade out tagline immediately

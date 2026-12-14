@@ -25,10 +25,7 @@ export default function Experience() {
         <div className="hidden lg:block absolute left-[200px] top-0 bottom-0 w-px bg-ink/10" />
 
         <div className="space-y-0">
-          {siteContent.experience.roles.map((role, i) => {
-            // Extract year from period string
-            const year = role.period.split(" ").pop() || "";
-
+          {siteContent.experience.roles.map((role) => {
             return (
               <div
                 key={role.id}

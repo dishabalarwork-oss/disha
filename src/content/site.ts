@@ -18,7 +18,7 @@ export const siteContent = {
       },
       {
         id: "wirewood",
-        title: "The Wirewood",
+        title: "The Weirwood",
         description: "Editorial system for a reimagined Game of Thrones publication set after the fall of the Night King.",
         tags: ["Editorial", "Typography"],
       },

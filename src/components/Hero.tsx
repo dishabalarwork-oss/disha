@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { siteContent } from "@/content/site";
-import { siteAssets } from "@/content/assets";
 
 // ============================================================================
 // CONFIGURATION FOR NAME HOVER INTERACTION

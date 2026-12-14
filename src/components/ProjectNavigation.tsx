@@ -3,6 +3,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
+import Link from "next/link";
 
 interface ProjectNavigationProps {
   prevProject?: { title: string; route: string };
@@ -40,7 +41,7 @@ export default function ProjectNavigation({ prevProject, nextProject }: ProjectN
         {/* Previous */}
         <div className="proj-nav-item flex-1 flex justify-start w-full md:w-auto">
           {prevProject && (
-            <a href={prevProject.route} className="group flex flex-col items-start gap-2 outline-none">
+            <Link href={prevProject.route} className="group flex flex-col items-start gap-2 outline-none">
               <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink/50 transition-colors group-hover:text-ink/80">
                 Previous
               </span>
@@ -48,24 +49,24 @@ export default function ProjectNavigation({ prevProject, nextProject }: ProjectN
                 <span className="text-ink/0 -translate-x-4 transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:translate-x-0 group-hover:text-ink">←</span>
                 <span className="-ml-8 transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:translate-x-8">{prevProject.title}</span>
               </span>
-            </a>
+            </Link>
           )}
         </div>
 
         {/* All Works */}
         <div className="proj-nav-item flex-shrink-0">
-          <a href="/#work" className="group font-mono text-[10px] uppercase tracking-[0.15em] text-ink/70 hover:text-ink px-6 py-3 rounded-full border border-ink/20 hover:border-ink/40 transition-all flex items-center gap-2">
+          <Link href="/#work" className="group font-mono text-[10px] uppercase tracking-[0.15em] text-ink/70 hover:text-ink px-6 py-3 rounded-full border border-ink/20 hover:border-ink/40 transition-all flex items-center gap-2">
             <span>Grid</span>
             <span className="w-1 h-1 rounded-full bg-ink/70 group-hover:bg-ink" />
             <span className="w-1 h-1 rounded-full bg-ink/70 group-hover:bg-ink" />
             <span className="w-1 h-1 rounded-full bg-ink/70 group-hover:bg-ink" />
-          </a>
+          </Link>
         </div>
 
         {/* Next */}
         <div className="proj-nav-item flex-1 flex justify-end w-full md:w-auto text-right">
           {nextProject && (
-            <a href={nextProject.route} className="group flex flex-col items-end gap-2 outline-none">
+            <Link href={nextProject.route} className="group flex flex-col items-end gap-2 outline-none">
               <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink/50 transition-colors group-hover:text-ink/80">
                 Next
               </span>
@@ -73,7 +74,7 @@ export default function ProjectNavigation({ prevProject, nextProject }: ProjectN
                 <span className="-mr-8 transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:-translate-x-8">{nextProject.title}</span>
                 <span className="text-ink/0 translate-x-4 transition-all duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:translate-x-0 group-hover:text-ink">→</span>
               </span>
-            </a>
+            </Link>
           )}
         </div>
 
