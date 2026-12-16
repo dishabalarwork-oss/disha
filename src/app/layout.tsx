@@ -1,26 +1,35 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Manrope, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import GSAPManager from "@/components/GSAPManager";
 
-const instrumentSerif = Instrument_Serif({
-  weight: ["400"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
+const instrumentSerif = localFont({
+  src: [
+    { path: "../fonts/instrument-serif-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "../fonts/instrument-serif-400-normal.woff2", weight: "400", style: "normal" },
+  ],
   variable: "--font-instrument",
+  display: "swap",
 });
 
-const manrope = Manrope({
-  weight: ["400", "500", "600"],
-  subsets: ["latin"],
+const manrope = localFont({
+  src: [
+    { path: "../fonts/manrope-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/manrope-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/manrope-600-normal.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-manrope",
+  display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
+const plexMono = localFont({
+  src: [
+    { path: "../fonts/plex-mono-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/plex-mono-500-normal.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-plex-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
