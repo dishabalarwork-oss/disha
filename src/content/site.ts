@@ -11,23 +11,16 @@ export const siteContent = {
     title: "Selected personal and academic projects.",
     projects: [
       {
-        id: "meghalaya",
-        title: "Meghalaya",
-        description: "Place branding. How can a place become a recognisable identity? Inspired by living root bridges, forests and rivers.",
-        tags: ["Branding", "Identity"],
+        id: "campaign-design",
+        title: "Campaign Design",
+        description: "Meghalaya, Where Adventure grows: a destination identity and the campaign that asks travellers \"How far would you go?\"",
+        tags: ["Campaign", "Branding", "Identity"],
       },
       {
         id: "wirewood",
         title: "The Weirwood",
         description: "Editorial system for a reimagined Game of Thrones publication set after the fall of the Night King.",
-        tags: ["Editorial", "Typography"],
-      },
-      {
-        id: "in-a-bit",
-        title: "In-A-Bit",
-        description: "A productivity app concept that turns small in-between moments into meaningful ones.",
-        tags: ["UI/UX", "Product"],
-        figmaLink: "https://www.figma.com/proto/e84vmtVzPHkx4pfPppQYzB/in-a-bit?node-id=296-1483&t=YHrYomwPncwD1gdH-1&starting-point-node-id=74%3A10",
+        tags: ["Editorial", "Publication", "Typography"],
       },
     ],
   },
@@ -37,10 +30,10 @@ export const siteContent = {
       {
         id: "brand-buzzer",
         role: "Project Manager",
-        company: "Brand Buzzer, Jaipur",
+        company: "Brand Buzzer (Remote)",
         period: "May 2026 – Sep 2026",
         bullets: [
-          "Managed social media operations for 4 client Instagram accounts, coordinating content, design, video and advertising teams.",
+          "Managed social media operations for 5 client Instagram accounts, coordinating content, design, video and advertising teams.",
           "Planned content calendars, followed up on deliverables and managed timelines across multiple projects.",
           "Handled client communication, feedback and approvals to ensure smooth project execution.",
           "Contributed to social media strategy, campaign ideas and creative direction.",

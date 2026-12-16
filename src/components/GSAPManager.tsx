@@ -15,10 +15,17 @@ if (typeof window !== "undefined") {
 // (GSAP sometimes struggles animating directly to var(--...) strings depending on setup)
 const colorMap: Record<string, string> = {
   ink: "#3D1C24",
+  noir: "#1F0F13",
+  forest: "#113023",
+  paper: "#FFFFFF",
+  cream: "#FDF5E6",
   ivory: "#FDF5E1",
   coral: "#DE5336",
   lilac: "#B4D3E6",
   lime: "#B0A5C6",
+  "dish-page": "#F8F0E5",
+  "dish-postcard": "#ECE0CA",
+  "dish-wood": "#2A1D15",
 };
 
 function prefersReducedMotion() {
@@ -106,7 +113,7 @@ export default function GSAPManager() {
       const headings = gsap.utils.toArray<HTMLElement>("h1, h2, h3");
       headings.forEach((heading) => {
         // Don't animate the interactive hero h1 or elements with no-reveal
-        if (heading.closest("#hero") || heading.classList.contains("no-reveal")) return;
+        if (heading.closest("#hero") || heading.closest(".no-gsap") || heading.classList.contains("no-reveal")) return;
 
         gsap.from(heading, {
           scrollTrigger: {
@@ -124,7 +131,7 @@ export default function GSAPManager() {
       const texts = gsap.utils.toArray<HTMLElement>("p, li");
       texts.forEach((text) => {
         // Don't animate hero text
-        if (text.closest("#hero")) return;
+        if (text.closest("#hero") || text.closest(".no-gsap")) return;
 
         gsap.from(text, {
           scrollTrigger: {
@@ -142,7 +149,7 @@ export default function GSAPManager() {
       const images = gsap.utils.toArray<HTMLElement>("img");
       images.forEach((img) => {
         const parent = img.parentElement;
-        if (!parent || parent.classList.contains("no-reveal") || img.closest("#hero")) return;
+        if (!parent || img.closest(".no-reveal") || img.closest("#hero")) return;
 
         // The reveal animation
         gsap.fromTo(

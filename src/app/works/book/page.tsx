@@ -13,8 +13,7 @@ export default function BookProjectPage() {
       <ProjectCloseButton />
       <Wirewood />
       <ProjectNavigation 
-        prevProject={{ title: "APP", route: "/works/app" }}
-        nextProject={{ title: "MEGHALAYA", route: "/works/meghalaya" }}
+        nextProject={{ title: "CAMPAIGN DESIGN", route: "/works/campaign-design" }}
       />
     </>
   );

@@ -165,7 +165,6 @@ export default function Hero() {
             ref={(el) => {
               if (el) poolRef.current[i] = el;
             }}
-            src=""
             alt=""
             className="absolute top-0 left-0 w-[70px] md:w-[100px] lg:w-[130px] h-auto object-cover rounded-sm shadow-xl hidden will-change-transform border border-ink/5"
           />

@@ -60,3 +60,65 @@ html.lenis, html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
+/* "Now playing" widget equaliser bars (work section) */
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
+
+/* Social media page: the feed phone scrolls slowly up and back */
+@keyframes feed-scroll {
+  0%, 12% { transform: translateY(0); }
+  88%, 100% { transform: translateY(calc(-100% + var(--screen-h))); }
+}
+.feed-scroll {
+  animation: feed-scroll 22s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed-scroll { animation: none; }
+}
+
+/* Styling page: editorial fonts (loaded in src/app/works/styling/fonts.ts) */
+.f-bodoni { font-family: var(--font-bodoni), serif; }
+.f-script { font-family: var(--font-script), cursive; font-weight: 400; }
+.f-condensed { font-family: var(--font-condensed), sans-serif; font-weight: 400; }
+.f-type { font-family: var(--font-type), monospace; }
+.dropcap::first-letter {
+  font-family: var(--font-bodoni), serif;
+  float: left;
+  font-size: 3.5em;
+  line-height: 0.8;
+  margin: 0.06em 0.12em 0 0;
+  color: #1a1214;
+}
+
+/* Campaign Design (Meghalaya) */
+.f-poppins { font-family: var(--font-poppins), sans-serif; }
+@keyframes campaign-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.campaign-marquee { animation: campaign-marquee 40s linear infinite; }
+/* fade-up on entering the screen (toggled by the Reveal component) */
+.cd-up { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.is-in .cd-up, .cd-up.is-in { opacity: 1; transform: none; }
+/* the Adventure Trail draws itself from left to right */
+.cd-draw { clip-path: inset(0 100% 0 0); transition: clip-path 1.8s cubic-bezier(.6,.1,.2,1); transition-delay: var(--d, 0ms); }
+.is-in .cd-draw { clip-path: inset(0 0 0 0); }
+/* photo pills in the hero headline open up */
+.cd-pill { width: 0; transition: width 1.1s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+.is-in .cd-pill { width: var(--w, 1.7em); }
+.cd-scroll { scrollbar-width: none; }
+.cd-scroll::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .campaign-marquee { animation: none; }
+  .cd-up, .cd-draw, .cd-pill { transition: none; }
+}
+
+/* Dishoom website case study */
+.f-corm { font-family: var(--font-cormorant), Georgia, serif; }
+.f-dm { font-family: var(--font-dmsans), system-ui, sans-serif; }
+.f-hand { font-family: var(--font-hand), cursive; }

@@ -2,32 +2,6 @@ export const siteAssets = {
   hero: {
     portrait: "/images/photos/basic0.jpeg",
   },
-  meghalaya: {
-    pages: [
-      "/images/meghalaya/pages/brand-01.jpg",
-      "/images/meghalaya/pages/brand-02.jpg",
-      "/images/meghalaya/pages/brand-03.jpg",
-      "/images/meghalaya/pages/brand-04.jpg",
-      "/images/meghalaya/pages/brand-05.jpg",
-      "/images/meghalaya/pages/brand-06.jpg",
-      "/images/meghalaya/pages/brand-07.jpg",
-      "/images/meghalaya/pages/brand-08.jpg",
-      "/images/meghalaya/pages/brand-09.jpg",
-      "/images/meghalaya/pages/brand-10.jpg",
-      "/images/meghalaya/pages/brand-11.jpg",
-      "/images/meghalaya/pages/brand-12.jpg",
-      "/images/meghalaya/pages/brand-13.jpg",
-      "/images/meghalaya/pages/brand-14.jpg",
-      "/images/meghalaya/pages/brand-15.jpg",
-      "/images/meghalaya/pages/brand-16.jpg",
-      "/images/meghalaya/pages/brand-17.jpg",
-      "/images/meghalaya/pages/brand-18.jpg",
-      "/images/meghalaya/pages/brand-19.jpg",
-      "/images/meghalaya/pages/brand-20.jpg",
-      "/images/meghalaya/pages/brand-21.jpg",
-      "/images/meghalaya/pages/brand-22.jpg",
-    ],
-  },
   wirewood: {
     pages: [
       "/images/wirewood/pages/pub-02.jpg",
@@ -54,19 +28,6 @@ export const siteAssets = {
       "/images/wirewood/pages/pub-23.jpg",
       "/images/wirewood/pages/pub-24.jpg",
     ],
-  },
-  inABit: {
-    wireframes: [
-      "/images/in-a-bit/wire-01.svg",
-      "/images/in-a-bit/wire-02.svg",
-    ],
-    screens: [
-      "/images/in-a-bit/screen-01.svg",
-      "/images/in-a-bit/screen-02.svg",
-      "/images/in-a-bit/screen-03.svg",
-      "/images/in-a-bit/screen-04.svg",
-    ],
-    interaction: "/videos/in-a-bit/interaction.mp4",
   },
   experience: {
     brandBuzzer: "/images/photos/basic4.jpeg",

@@ -1,17 +1,24 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, type CSSProperties } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import { drumFont } from "@/app/skills-font";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// ============================================================================
+// SKILLS — a row of retro rolling letter drums (like a slot machine / odometer).
+// Each drum is a vertical strip of letters; to change word, every drum rolls
+// forward to its new letter, staggered left to right, with a motion blur.
+// ============================================================================
 
 const skills = [
   "GRAPHIC-DESIGN",
   "MODEL",
   "PHOTOGRAPHER",
-  "PRODUCT-MANAGER",
+  "PROJECT-MANAGER",
   "SOCIAL-MEDIA",
   "BRANDING",
   "MARKETING",
@@ -21,111 +28,106 @@ const taglines: Record<string, string> = {
   "GRAPHIC-DESIGN": "Turning briefs into visual systems that communicate.",
   "MODEL": "Bringing concepts to life in front of the lens.",
   "PHOTOGRAPHER": "Capturing moments with intention and clarity.",
-  "PRODUCT-MANAGER": "Coordinating teams, timelines and deliverables.",
+  "PROJECT-MANAGER": "Coordinating teams, timelines and deliverables.",
   "SOCIAL-MEDIA": "Building presence through content and consistency.",
   "BRANDING": "Shaping identities that feel intentional and memorable.",
   "MARKETING": "Connecting strategy with creative storytelling.",
 };
 
-const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&+-";
+/** Letters printed on each drum, in roll order */
+const DRUM = "-ABCDEFGHIJKLMNOPQRSTUVWXYZ&";
+const L = DRUM.length;
+/** The strip repeats the drum twice so a roll can always move forward */
+const STRIP = (DRUM + DRUM).split("");
 const MAX_TILES = Math.max(...skills.map((s) => s.length));
 
 /** Pad skill with hyphens, centered */
 function padSkill(skill: string): string {
   const padding = MAX_TILES - skill.length;
   const left = Math.floor(padding / 2);
-  const right = padding - left;
-  return "-".repeat(left) + skill + "-".repeat(right);
+  return "-".repeat(left) + skill + "-".repeat(padding - left);
 }
-
 const paddedSkills = skills.map(padSkill);
+
+/** Row height; the window shows the letter plus slivers of its neighbours */
+const ROW = "clamp(26px, 5.6vw, 88px)";
+const stripY = (row: number) => `translateY(calc(${ROW} * ${0.42 - row}))`;
+
+const ROLL_MS = 1100;
+const STAGGER_MS = 45;
 
 export default function SkillsSlab() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const tileRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const stripRefs = useRef<(HTMLDivElement | null)[]>([]);
   const counterRef = useRef<HTMLSpanElement>(null);
   const taglineRef = useRef<HTMLParagraphElement>(null);
   const currentIndexRef = useRef(0);
-  const animFrameRef = useRef<number | null>(null);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const cycleTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const isInViewRef = useRef(false);
 
-  function scrambleTo(targetIndex: number) {
-    if (targetIndex === currentIndexRef.current && !animFrameRef.current) return;
-    if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+  function clearTimers() {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+  }
 
-    const targetChars = paddedSkills[targetIndex].split("");
-    const startChars = tileRefs.current.map((el) => el?.textContent || "-");
-
-    // Reduced motion: swap the letters at once instead of scrambling them
+  function rollTo(targetIndex: number) {
+    clearTimers();
+    const target = paddedSkills[targetIndex].split("");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const totalDuration = reduced ? 0 : 450;
-    const staggerPerTile = reduced ? 0 : 25;
-    const startTime = performance.now();
 
-    // Fade out tagline immediately
     if (taglineRef.current) {
       taglineRef.current.style.opacity = "0";
       taglineRef.current.style.transform = "translateY(6px)";
     }
 
-    function tick() {
-      const elapsed = performance.now() - startTime;
-      let allSettled = true;
-
-      for (let i = 0; i < MAX_TILES; i++) {
-        const el = tileRefs.current[i];
-        if (!el) continue;
-
-        const tileDelay = i * staggerPerTile;
-        const tileElapsed = elapsed - tileDelay;
-
-        if (tileElapsed >= totalDuration) {
-          el.textContent = targetChars[i];
-        } else if (tileElapsed > 0) {
-          allSettled = false;
-          el.textContent = CHARS[Math.floor(Math.random() * CHARS.length)];
-        } else {
-          allSettled = false;
-          el.textContent = startChars[i];
-        }
+    target.forEach((ch, i) => {
+      const el = stripRefs.current[i];
+      if (!el) return;
+      const idx = Math.max(0, DRUM.indexOf(ch));
+      if (reduced) {
+        el.style.transition = "none";
+        el.style.transform = stripY(idx);
+        return;
       }
+      // Roll forward into the second copy, then snap back to the first copy
+      const delay = i * STAGGER_MS;
+      el.style.transition = `transform ${ROLL_MS}ms cubic-bezier(0.2, 0.7, 0.15, 1.04) ${delay}ms, filter 260ms ease ${delay + ROLL_MS * 0.55}ms`;
+      el.style.filter = "blur(1.4px)";
+      el.style.transform = stripY(L + idx);
+      requestAnimationFrame(() => {
+        el.style.filter = "blur(0px)";
+      });
+      timersRef.current.push(
+        setTimeout(() => {
+          el.style.transition = "none";
+          el.style.transform = stripY(idx);
+        }, delay + ROLL_MS + 40)
+      );
+    });
 
-      if (allSettled) {
-        targetChars.forEach((char, i) => {
-          const el = tileRefs.current[i];
-          if (el) el.textContent = char;
-        });
+    const settle = reduced ? 0 : (MAX_TILES - 1) * STAGGER_MS + ROLL_MS;
+    timersRef.current.push(
+      setTimeout(() => {
         currentIndexRef.current = targetIndex;
         if (counterRef.current) {
           counterRef.current.textContent = `No. ${String(targetIndex + 1).padStart(3, "0")} / ${String(skills.length).padStart(3, "0")}`;
         }
-        // Fade in new tagline
         if (taglineRef.current) {
           taglineRef.current.textContent = taglines[skills[targetIndex]];
-          requestAnimationFrame(() => {
-            if (taglineRef.current) {
-              taglineRef.current.style.opacity = "1";
-              taglineRef.current.style.transform = "translateY(0)";
-            }
-          });
+          taglineRef.current.style.opacity = "1";
+          taglineRef.current.style.transform = "translateY(0)";
         }
-        animFrameRef.current = null;
-      } else {
-        animFrameRef.current = requestAnimationFrame(tick);
-      }
-    }
-
-    animFrameRef.current = requestAnimationFrame(tick);
+      }, settle * 0.8)
+    );
   }
 
   function startCycling() {
     if (cycleTimerRef.current) return;
     cycleTimerRef.current = setInterval(() => {
       if (!isInViewRef.current) return;
-      const next = (currentIndexRef.current + 1) % skills.length;
-      scrambleTo(next);
-    }, 2200);
+      rollTo((currentIndexRef.current + 1) % skills.length);
+    }, 3600);
   }
 
   function stopCycling() {
@@ -135,15 +137,9 @@ export default function SkillsSlab() {
     }
   }
 
-  // Set initial tile text on mount
   useEffect(() => {
-    const initial = paddedSkills[0].split("");
-    initial.forEach((char, i) => {
-      const el = tileRefs.current[i];
-      if (el) el.textContent = char;
-    });
     return () => {
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      clearTimers();
       stopCycling();
     };
   }, []);
@@ -175,7 +171,16 @@ export default function SkillsSlab() {
     { scope: containerRef }
   );
 
-  const initialChars = paddedSkills[0].split("");
+  const initial = paddedSkills[0].split("");
+
+  const drumWindow: CSSProperties = {
+    position: "relative",
+    width: "clamp(17px, 4.5vw, 70px)",
+    height: `calc(${ROW} * 1.84)`,
+    overflow: "hidden",
+    flexShrink: 0,
+    background: "#F2EBDD",
+  };
 
   return (
     <section
@@ -183,99 +188,103 @@ export default function SkillsSlab() {
       data-bg="coral"
       ref={containerRef}
       style={{ background: "var(--coral)" }}
-      className="relative py-20 md:py-32 overflow-hidden flex flex-col items-center"
+      className="relative py-20 md:py-28 overflow-hidden flex flex-col items-center"
     >
       {/* Counter badge */}
       <div
         style={{
           background: "#1A0E12",
           color: "#F5F0E8",
-          padding: "5px 14px",
-          borderRadius: "4px",
+          padding: "6px 14px",
+          borderRadius: "3px",
           fontFamily: "var(--font-mono), monospace",
           fontSize: "9px",
           letterSpacing: "0.15em",
           textTransform: "uppercase",
           marginBottom: "clamp(20px, 3.5vw, 40px)",
+          boxShadow: "0 6px 14px -6px rgba(0,0,0,0.5)",
         }}
       >
         <span ref={counterRef}>No. 001 / {String(skills.length).padStart(3, "0")}</span>
       </div>
 
-      {/* Split-flap display board */}
+      {/* Drum housing */}
       <div
+        aria-label={skills[0]}
+        role="img"
         style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "clamp(3px, 0.4vw, 6px)",
-          padding: "clamp(12px, 2vw, 24px) clamp(14px, 2.5vw, 32px)",
-          background: "rgba(0,0,0,0.12)",
-          borderRadius: "8px",
+          position: "relative",
+          padding: "clamp(5px, 0.8vw, 12px)",
+          background: "linear-gradient(180deg, #2A1A1E 0%, #120A0C 100%)",
+          borderRadius: "clamp(6px, 0.8vw, 12px)",
           boxShadow:
-            "inset 0 2px 8px rgba(0,0,0,0.2), 0 4px 20px rgba(0,0,0,0.15)",
+            "0 30px 50px -24px rgba(40,6,0,0.65), 0 2px 0 rgba(255,255,255,0.08) inset, 0 -2px 0 rgba(0,0,0,0.5) inset",
         }}
       >
-        {initialChars.map((char, i) => (
+        <div
+          className={drumFont.className}
+          style={{
+            position: "relative",
+            display: "flex",
+            gap: "clamp(1px, 0.18vw, 3px)",
+            background: "#0D0709",
+            borderRadius: "clamp(3px, 0.4vw, 6px)",
+            overflow: "hidden",
+          }}
+        >
+          {initial.map((ch, i) => (
+            <div key={i} style={drumWindow}>
+              <div
+                ref={(el) => {
+                  stripRefs.current[i] = el;
+                }}
+                style={{ transform: stripY(Math.max(0, DRUM.indexOf(ch))), willChange: "transform" }}
+              >
+                {STRIP.map((c, j) => (
+                  <div
+                    key={j}
+                    style={{
+                      height: ROW,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: `calc(${ROW} * 0.8)`,
+                      lineHeight: 1,
+                      color: "#160C0F",
+                    }}
+                  >
+                    {c}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          {/* Cylinder shading: dark at the top and bottom, a highlight across the middle */}
           <div
-            key={i}
+            aria-hidden
             style={{
-              width: "clamp(18px, 4vw, 64px)",
-              height: "clamp(28px, 6vw, 96px)",
-              position: "relative",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              background: "#F5F0E8",
-              borderRadius: "4px",
-              boxShadow:
-                "inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -1px 0 rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.15)",
-              overflow: "hidden",
-              flexShrink: 0,
+              position: "absolute",
+              inset: 0,
+              pointerEvents: "none",
+              background:
+                "linear-gradient(180deg, rgba(10,4,6,0.88) 0%, rgba(10,4,6,0.45) 16%, rgba(10,4,6,0.05) 34%, rgba(255,255,255,0.10) 47%, rgba(255,255,255,0) 56%, rgba(10,4,6,0.06) 68%, rgba(10,4,6,0.5) 86%, rgba(10,4,6,0.9) 100%)",
             }}
-          >
-            {/* Horizontal split seam */}
-            <div
-              style={{
-                position: "absolute",
-                top: "50%",
-                left: 0,
-                right: 0,
-                height: "1px",
-                background: "rgba(0,0,0,0.1)",
-                zIndex: 2,
-              }}
-            />
-            {/* Top half shadow */}
-            <div
-              style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                right: 0,
-                height: "50%",
-                background: "rgba(0,0,0,0.025)",
-                zIndex: 1,
-              }}
-            />
-            {/* The letter */}
-            <span
-              ref={(el) => {
-                tileRefs.current[i] = el;
-              }}
-              style={{
-                fontFamily: "var(--font-display), serif",
-                fontSize: "clamp(12px, 3.2vw, 50px)",
-                fontWeight: 700,
-                lineHeight: 1,
-                color: "#1A0E12",
-                position: "relative",
-                zIndex: 1,
-              }}
-            >
-              {char}
-            </span>
-          </div>
-        ))}
+          />
+          {/* Glass glint */}
+          <div
+            aria-hidden
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: "8%",
+              height: "10%",
+              pointerEvents: "none",
+              background: "linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0))",
+            }}
+          />
+        </div>
       </div>
 
       {/* Dynamic tagline — changes per skill */}
